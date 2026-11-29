@@ -5,6 +5,7 @@ const furtherPapers = [
   require("../syllabus/mechanics"),
   require("../syllabus/statistics"),
 ];
+const p1 = require("./9709-p1");
 const addmaths = require("../addmaths");
 
 const addMathTopics = addmaths.map((chapter, index) => ({
@@ -33,28 +34,11 @@ const packs = [
     level: "A Level",
     code: "9709",
     title: "Mathematics",
-    blurb: "Pure, Mechanics, and Probability & Statistics papers with topic notes for each unit.",
+    blurb: "Pure, Mechanics, and Probability & Statistics papers with topic notes for each unit. P1 has full notes.",
     hrefPapers: "/caie/a-level/9709",
-    status: "draft",
+    status: "ready",
     papers: [
-      makePaper({
-        slug: "pure-mathematics-1",
-        number: "01",
-        code: "P1",
-        title: "Pure Mathematics 1",
-        tone: "moss",
-        summary: "Quadratics, functions, coordinate geometry, trigonometry, series, and calculus.",
-        topics: [
-          { title: "Quadratics", points: ["Completing the square", "Discriminant", "Solving inequalities"] },
-          { title: "Functions", points: ["Domain and range", "Composite functions", "Inverse functions"] },
-          { title: "Coordinate geometry", points: ["Straight lines", "Circles", "Intersections"] },
-          { title: "Circular measure", points: ["Radians", "Arc length", "Sector area"] },
-          { title: "Trigonometry", points: ["Exact values", "Identities", "Equations"] },
-          { title: "Series", points: ["Binomial expansion", "Arithmetic series", "Geometric series"] },
-          { title: "Differentiation", points: ["First principles to standard forms", "Tangents", "Stationary points"] },
-          { title: "Integration", points: ["Indefinite integrals", "Definite integrals", "Area under a curve"] },
-        ],
-      }),
+      p1,
       makePaper({
         slug: "pure-mathematics-2",
         number: "02",
