@@ -6,6 +6,11 @@ const furtherPapers = [
   require("../syllabus/statistics"),
 ];
 const p1 = require("./9709-p1");
+const p2 = require("./9709-p2");
+const p3 = require("./9709-p3");
+const mechanics = require("./9709-m");
+const s1 = require("./9709-s1");
+const s2 = require("./9709-s2");
 const addmaths = require("../addmaths");
 
 const addMathTopics = addmaths.map((chapter, index) => ({
@@ -34,92 +39,10 @@ const packs = [
     level: "A Level",
     code: "9709",
     title: "Mathematics",
-    blurb: "Pure, Mechanics, and Probability & Statistics papers with topic notes for each unit. P1 has full notes.",
+    blurb: "Full teacher-style topic notes for Papers 1–6: Pure Mathematics, Mechanics, and Probability & Statistics.",
     hrefPapers: "/caie/a-level/9709",
     status: "ready",
-    papers: [
-      p1,
-      makePaper({
-        slug: "pure-mathematics-2",
-        number: "02",
-        code: "P2",
-        title: "Pure Mathematics 2",
-        tone: "ember",
-        summary: "Algebra, logarithms, trigonometry, and further calculus for Paper 2.",
-        topics: [
-          { title: "Algebra", points: ["Polynomials", "Modulus", "Partial fractions"] },
-          { title: "Logarithmic and exponential functions", points: ["Laws of logs", "Exponential equations"] },
-          { title: "Trigonometry", points: ["Further identities", "Equations in a given range"] },
-          { title: "Differentiation", points: ["Products and quotients", "Chain rule", "Connected rates"] },
-          { title: "Integration", points: ["Substitution ideas", "Area applications"] },
-          { title: "Numerical solutions of equations", points: ["Location of roots", "Iterative methods"] },
-        ],
-      }),
-      makePaper({
-        slug: "pure-mathematics-3",
-        number: "03",
-        code: "P3",
-        title: "Pure Mathematics 3",
-        tone: "gold",
-        summary: "Advanced pure: vectors, differential equations, complex numbers, and more calculus.",
-        topics: [
-          { title: "Algebra", points: ["Partial fractions", "Modulus inequalities"] },
-          { title: "Logarithmic and exponential functions", points: ["Modelling", "Natural logs"] },
-          { title: "Trigonometry", points: ["Compound angles", "Double angles"] },
-          { title: "Differentiation", points: ["Implicit differentiation", "Parametric curves"] },
-          { title: "Integration", points: ["By parts", "By substitution", "Volumes of revolution"] },
-          { title: "Numerical solutions", points: ["Iteration", "Trapezium rule"] },
-          { title: "Vectors", points: ["Lines in 3D", "Planes", "Scalar product"] },
-          { title: "Differential equations", points: ["Separable first-order", "Forming DE from a model"] },
-          { title: "Complex numbers", points: ["Argand diagram", "Modulus-argument", "Loci"] },
-        ],
-      }),
-      makePaper({
-        slug: "mechanics-1",
-        number: "04",
-        code: "M1",
-        title: "Mechanics 1",
-        tone: "ink",
-        summary: "Forces, kinematics, Newton’s laws, friction, and momentum.",
-        topics: [
-          { title: "Forces and equilibrium", points: ["Resultants", "Resolving forces", "Moments"] },
-          { title: "Kinematics of motion in a straight line", points: ["SUVAT", "Velocity-time graphs"] },
-          { title: "Newton's laws of motion", points: ["Connected particles", "Pulleys"] },
-          { title: "Energy, work and power", points: ["Work done", "KE and PE", "Power"] },
-          { title: "Momentum", points: ["Conservation of momentum", "Impulse"] },
-        ],
-      }),
-      makePaper({
-        slug: "probability-and-statistics-1",
-        number: "05",
-        code: "S1",
-        title: "Probability & Statistics 1",
-        tone: "moss",
-        summary: "Data, probability, discrete distributions, and the normal distribution.",
-        topics: [
-          { title: "Representation of data", points: ["Stem-and-leaf", "Histograms", "Box-and-whisker"] },
-          { title: "Measures of location and spread", points: ["Mean", "Variance", "Standard deviation"] },
-          { title: "Probability", points: ["Tree diagrams", "Conditional probability"] },
-          { title: "Discrete random variables", points: ["Expectation", "Variance"] },
-          { title: "The normal distribution", points: ["Standardisation", "Tables", "Inverse problems"] },
-        ],
-      }),
-      makePaper({
-        slug: "mechanics-2",
-        number: "06",
-        code: "M2",
-        title: "Mechanics 2",
-        tone: "ember",
-        summary: "Projectiles, equilibrium of a rigid body, motion in a circle, and Hooke’s law.",
-        topics: [
-          { title: "Motion of a projectile", points: ["Components", "Range", "Greatest height"] },
-          { title: "Equilibrium of a rigid body", points: ["Moments", "Centre of mass"] },
-          { title: "Uniform motion in a circle", points: ["Angular speed", "Centripetal force"] },
-          { title: "Hooke's law", points: ["Elastic strings and springs", "Energy"] },
-          { title: "Linear motion under a variable force", points: ["Using calculus with F=ma"] },
-        ],
-      }),
-    ],
+    papers: [p1, p2, p3, mechanics, s1, s2],
   },
   {
     slug: "0580",
