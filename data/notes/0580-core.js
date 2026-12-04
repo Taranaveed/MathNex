@@ -8,7 +8,7 @@ module.exports = {
   tone: "moss",
   status: "ready",
   summary:
-    "Topic notes for Core (Papers 1 and 3): Number through Statistics for grades C–G.",
+    "Core topic notes (Number through Statistics) — the same topics appear on Papers 1 and 3.",
   topics: [
     {
       slug: "number",

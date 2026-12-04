@@ -8,7 +8,7 @@ module.exports = {
   tone: "ember",
   status: "ready",
   summary:
-    "Topic notes for Extended (Papers 2 and 4): Core content plus Extended topics for grades A*–E.",
+    "Extended topic notes — the same topics appear on Papers 2 and 4 (grades A*–E).",
   topics: [
     {
       slug: "number",

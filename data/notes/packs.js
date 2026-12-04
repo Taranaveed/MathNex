@@ -13,16 +13,7 @@ const s1 = require("./9709-s1");
 const s2 = require("./9709-s2");
 const igcseCore = require("./0580-core");
 const igcseExtended = require("./0580-extended");
-const addMathPart1 = require("./0606-part1");
-const addMathPart2 = require("./0606-part2");
-const addmaths = require("../addmaths");
-
-const addMathTopics = addmaths.map((chapter, index) => ({
-  code: `1.${index + 1}`,
-  title: chapter.title,
-  summary: chapter.note,
-  points: [chapter.note],
-}));
+const addMath0606 = require("./0606");
 
 const packs = [
   {
@@ -54,9 +45,10 @@ const packs = [
     level: "IGCSE",
     code: "0580",
     title: "Mathematics",
-    blurb: "Full teacher-style notes for Core (Papers 1 and 3) and Extended (Papers 2 and 4), organised by the nine syllabus topics.",
+    blurb: "Topic notes for Core and Extended — same topic list on every paper within each route.",
     hrefPapers: "/caie/igcse/0580",
     status: "ready",
+    topicWise: true,
     papers: [igcseCore, igcseExtended],
   },
   {
@@ -65,10 +57,11 @@ const packs = [
     level: "IGCSE",
     code: "0606",
     title: "Additional Mathematics",
-    blurb: "Full teacher-style notes for all 14 syllabus topics, covering Paper 1 (non-calculator) and Paper 2 (calculator).",
+    blurb: "All 14 syllabus topics in one place — Papers 1 and 2 share the same topic list.",
     hrefPapers: "/caie/igcse/0606",
     status: "ready",
-    papers: [addMathPart1, addMathPart2],
+    topicWise: true,
+    papers: [addMath0606],
   },
   {
     slug: "4037",
@@ -76,32 +69,11 @@ const packs = [
     level: "O Level",
     code: "4037",
     title: "Additional Mathematics",
-    blurb: "O Level Additional Mathematics notes, topic by topic across both papers.",
+    blurb: "All syllabus topics in one place — both papers share the same topic list.",
     hrefPapers: "/caie/o-level/4037",
-    status: "draft",
-    papers: [
-      makePaper({
-        slug: "paper-1",
-        number: "01",
-        code: "P1",
-        title: "Paper 1",
-        tone: "moss",
-        summary: "Core Additional Mathematics topics for Paper 1.",
-        topics: addMathTopics.slice(0, 7),
-      }),
-      makePaper({
-        slug: "paper-2",
-        number: "02",
-        code: "P2",
-        title: "Paper 2",
-        tone: "ember",
-        summary: "Further topics for Paper 2, matching the chapter list.",
-        topics: addMathTopics.slice(7).map((topic, index) => ({
-          ...topic,
-          code: `2.${index + 1}`,
-        })),
-      }),
-    ],
+    status: "ready",
+    topicWise: true,
+    papers: [{ ...addMath0606, summary: "All syllabus topics for O Level Additional Mathematics 4037 — same topics on both papers." }],
   },
   {
     slug: "4024",
@@ -109,46 +81,27 @@ const packs = [
     level: "O Level",
     code: "4024",
     title: "Mathematics",
-    blurb: "O Level Mathematics topic notes organised for Paper 1 and Paper 2 style revision.",
+    blurb: "Topic notes for O Level Mathematics — one topic list shared by both papers.",
     hrefPapers: "/caie/o-level/4024",
     status: "draft",
+    topicWise: true,
     papers: [
       makePaper({
-        slug: "number-and-algebra",
+        slug: "topics",
         number: "01",
-        code: "NA",
-        title: "Number & Algebra",
+        code: "Topics",
+        title: "Mathematics topics",
         tone: "moss",
-        summary: "Number skills and algebraic methods for O Level Mathematics.",
+        summary: "All O Level Mathematics topics in syllabus order — Papers 1 and 2 share this list.",
         topics: [
           { title: "Number systems and percentages", points: ["Directed numbers", "Percentages", "Ratio"] },
           { title: "Algebraic manipulation", points: ["Expansion", "Factorisation", "Formulae"] },
           { title: "Equations and inequalities", points: ["Linear", "Simultaneous", "Quadratic"] },
           { title: "Graphs", points: ["Linear graphs", "Quadratic graphs"] },
-        ],
-      }),
-      makePaper({
-        slug: "geometry-and-mensuration",
-        number: "02",
-        code: "GM",
-        title: "Geometry & Mensuration",
-        tone: "ember",
-        summary: "Shape, measure, and trigonometry for O Level.",
-        topics: [
           { title: "Angles and polygons", points: ["Parallel lines", "Interior angles"] },
           { title: "Mensuration", points: ["Area", "Volume", "Surface area"] },
           { title: "Pythagoras and trigonometry", points: ["Right-angled triangles", "Bearings"] },
           { title: "Similarity and congruence", points: ["Scale factors", "Proof ideas"] },
-        ],
-      }),
-      makePaper({
-        slug: "statistics-and-probability",
-        number: "03",
-        code: "SP",
-        title: "Statistics & Probability",
-        tone: "gold",
-        summary: "Data handling and chance for O Level Mathematics.",
-        topics: [
           { title: "Statistical diagrams", points: ["Bar charts", "Pie charts", "Histograms"] },
           { title: "Averages and spread", points: ["Mean", "Median", "Range"] },
           { title: "Probability", points: ["Single events", "Combined events"] },
