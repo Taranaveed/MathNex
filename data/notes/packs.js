@@ -1,4 +1,3 @@
-const { makePaper } = require("./stubs");
 const furtherPapers = [
   require("../syllabus/fp1"),
   require("../syllabus/fp2"),
@@ -14,6 +13,20 @@ const s2 = require("./9709-s2");
 const igcseCore = require("./0580-core");
 const igcseExtended = require("./0580-extended");
 const addMath0606 = require("./0606");
+const oLevel4024 = require("./4024");
+const ialP1 = require("./ial-p1");
+const ialP2 = require("./ial-p2");
+const ialP3 = require("./ial-p3");
+const ialP4 = require("./ial-p4");
+const ialFp1 = require("./ial-fp1");
+const ialFp2 = require("./ial-fp2");
+const ialFp3 = require("./ial-fp3");
+const ialS1 = require("./ial-s1");
+const ialS2 = require("./ial-s2");
+const ialS3 = require("./ial-s3");
+const ialM1 = require("./ial-m1");
+const ialM2 = require("./ial-m2");
+const ialM3 = require("./ial-m3");
 
 const packs = [
   {
@@ -81,33 +94,11 @@ const packs = [
     level: "O Level",
     code: "4024",
     title: "Mathematics",
-    blurb: "Topic notes for O Level Mathematics — one topic list shared by both papers.",
+    blurb: "Full teacher-style notes for all nine syllabus topics — Papers 1 and 2 share the same topic list.",
     hrefPapers: "/caie/o-level/4024",
-    status: "draft",
+    status: "ready",
     topicWise: true,
-    papers: [
-      makePaper({
-        slug: "topics",
-        number: "01",
-        code: "Topics",
-        title: "Mathematics topics",
-        tone: "moss",
-        summary: "All O Level Mathematics topics in syllabus order — Papers 1 and 2 share this list.",
-        topics: [
-          { title: "Number systems and percentages", points: ["Directed numbers", "Percentages", "Ratio"] },
-          { title: "Algebraic manipulation", points: ["Expansion", "Factorisation", "Formulae"] },
-          { title: "Equations and inequalities", points: ["Linear", "Simultaneous", "Quadratic"] },
-          { title: "Graphs", points: ["Linear graphs", "Quadratic graphs"] },
-          { title: "Angles and polygons", points: ["Parallel lines", "Interior angles"] },
-          { title: "Mensuration", points: ["Area", "Volume", "Surface area"] },
-          { title: "Pythagoras and trigonometry", points: ["Right-angled triangles", "Bearings"] },
-          { title: "Similarity and congruence", points: ["Scale factors", "Proof ideas"] },
-          { title: "Statistical diagrams", points: ["Bar charts", "Pie charts", "Histograms"] },
-          { title: "Averages and spread", points: ["Mean", "Median", "Range"] },
-          { title: "Probability", points: ["Single events", "Combined events"] },
-        ],
-      }),
-    ],
+    papers: [oLevel4024],
   },
   {
     slug: "edexcel-ial",
@@ -115,188 +106,10 @@ const packs = [
     level: "International A Level",
     code: "IAL",
     title: "Mathematics",
-    blurb: "Pure, Further Pure, Statistics, and Mechanics units with notes for each paper.",
+    blurb: "Full teacher-style notes for Pure (P1–P4), Further Pure (FP1–FP3), Statistics (S1–S3), and Mechanics (M1–M3).",
     hrefPapers: "/edexcel/ial",
-    status: "draft",
-    papers: [
-      makePaper({
-        slug: "pure-mathematics-1",
-        number: "01",
-        code: "P1",
-        title: "Pure Mathematics 1",
-        tone: "moss",
-        summary: "Algebra, coordinate geometry, trigonometry, and differentiation.",
-        topics: [
-          { title: "Algebra and functions", points: ["Quadratics", "Graphs", "Transformations"] },
-          { title: "Coordinate geometry", points: ["Straight lines", "Circles"] },
-          { title: "Trigonometry", points: ["Identities", "Equations"] },
-          { title: "Differentiation", points: ["Polynomials", "Gradients", "Stationary points"] },
-          { title: "Integration", points: ["Indefinite", "Definite", "Area"] },
-        ],
-      }),
-      makePaper({
-        slug: "pure-mathematics-2",
-        number: "02",
-        code: "P2",
-        title: "Pure Mathematics 2",
-        tone: "ember",
-        summary: "Further algebra, exponentials, logs, and sequences.",
-        topics: [
-          { title: "Algebraic methods", points: ["Partial fractions", "Binomial"] },
-          { title: "Exponentials and logarithms", points: ["Laws of logs", "Modelling"] },
-          { title: "Sequences and series", points: ["Arithmetic", "Geometric"] },
-          { title: "Trigonometry", points: ["Radians", "Further equations"] },
-          { title: "Differentiation and integration", points: ["Exponentials", "Trig functions"] },
-        ],
-      }),
-      makePaper({
-        slug: "pure-mathematics-3",
-        number: "03",
-        code: "P3",
-        title: "Pure Mathematics 3",
-        tone: "gold",
-        summary: "Trigonometry, numerical methods, and further calculus.",
-        topics: [
-          { title: "Trigonometric functions", points: ["Compound angles", "Harmonic form"] },
-          { title: "Differentiation", points: ["Products", "Quotients", "Implicit"] },
-          { title: "Integration", points: ["Substitution", "By parts"] },
-          { title: "Numerical methods", points: ["Location of roots", "Iteration"] },
-        ],
-      }),
-      makePaper({
-        slug: "pure-mathematics-4",
-        number: "04",
-        code: "P4",
-        title: "Pure Mathematics 4",
-        tone: "ink",
-        summary: "Vectors, differential equations, and advanced pure topics.",
-        topics: [
-          { title: "Vectors", points: ["Lines", "Planes", "Scalar product"] },
-          { title: "Differential equations", points: ["First-order", "Applications"] },
-          { title: "Further calculus", points: ["Volumes", "Rates of change"] },
-        ],
-      }),
-      makePaper({
-        slug: "further-pure-1",
-        number: "05",
-        code: "FP1",
-        title: "Further Pure 1",
-        tone: "moss",
-        summary: "Complex numbers, series, matrices, and proof.",
-        topics: [
-          { title: "Complex numbers", points: ["Argand diagram", "Loci"] },
-          { title: "Series", points: ["Maclaurin ideas", "Summation"] },
-          { title: "Matrices", points: ["Transformations", "Inverses"] },
-          { title: "Proof", points: ["Induction", "Contradiction"] },
-        ],
-      }),
-      makePaper({
-        slug: "further-pure-2",
-        number: "06",
-        code: "FP2",
-        title: "Further Pure 2",
-        tone: "ember",
-        summary: "Further complex numbers, polar curves, and hyperbolic functions.",
-        topics: [
-          { title: "Further complex numbers", points: ["De Moivre", "Roots of unity"] },
-          { title: "Polar coordinates", points: ["Curves", "Area"] },
-          { title: "Hyperbolic functions", points: ["Identities", "Inverse hyperbolic"] },
-        ],
-      }),
-      makePaper({
-        slug: "further-pure-3",
-        number: "07",
-        code: "FP3",
-        title: "Further Pure 3",
-        tone: "gold",
-        summary: "Further calculus, differential equations, and coordinate systems.",
-        topics: [
-          { title: "Further calculus", points: ["Limits", "Improper integrals"] },
-          { title: "Differential equations", points: ["Second-order", "Applications"] },
-          { title: "Coordinate systems", points: ["Parametric", "Cartesian conversions"] },
-        ],
-      }),
-      makePaper({
-        slug: "statistics-1",
-        number: "08",
-        code: "S1",
-        title: "Statistics 1",
-        tone: "moss",
-        summary: "Data, probability, and discrete distributions.",
-        topics: [
-          { title: "Mathematical models", points: ["Population and sample", "Sampling"] },
-          { title: "Representation of data", points: ["Histograms", "Box plots"] },
-          { title: "Probability", points: ["Venn diagrams", "Conditional probability"] },
-          { title: "Discrete random variables", points: ["Expectation", "Variance"] },
-          { title: "Correlation and regression", points: ["PMCC", "Least squares"] },
-        ],
-      }),
-      makePaper({
-        slug: "statistics-2",
-        number: "09",
-        code: "S2",
-        title: "Statistics 2",
-        tone: "ember",
-        summary: "Continuous distributions, normal, and hypothesis testing.",
-        topics: [
-          { title: "Continuous random variables", points: ["PDF", "CDF"] },
-          { title: "The normal distribution", points: ["Standardisation", "Applications"] },
-          { title: "Hypothesis testing", points: ["One-tail", "Two-tail"] },
-        ],
-      }),
-      makePaper({
-        slug: "statistics-3",
-        number: "10",
-        code: "S3",
-        title: "Statistics 3",
-        tone: "gold",
-        summary: "Further probability distributions and testing.",
-        topics: [
-          { title: "Combinations of random variables", points: ["Linear combinations"] },
-          { title: "Estimation", points: ["Unbiased estimators"] },
-          { title: "Further hypothesis tests", points: ["Chi-squared", "Goodness of fit"] },
-        ],
-      }),
-      makePaper({
-        slug: "mechanics-1",
-        number: "11",
-        code: "M1",
-        title: "Mechanics 1",
-        tone: "ink",
-        summary: "Kinematics, forces, and Newton’s laws.",
-        topics: [
-          { title: "Kinematics", points: ["Constant acceleration", "Graphs"] },
-          { title: "Forces and Newton's laws", points: ["Resolving", "Connected particles"] },
-          { title: "Momentum and impulse", points: ["Conservation", "Collisions"] },
-        ],
-      }),
-      makePaper({
-        slug: "mechanics-2",
-        number: "12",
-        code: "M2",
-        title: "Mechanics 2",
-        tone: "moss",
-        summary: "Projectiles, centres of mass, and work-energy.",
-        topics: [
-          { title: "Projectiles", points: ["Trajectory", "Range"] },
-          { title: "Centres of mass", points: ["Lamina", "Framework"] },
-          { title: "Work, energy and power", points: ["Energy methods", "Power"] },
-        ],
-      }),
-      makePaper({
-        slug: "mechanics-3",
-        number: "13",
-        code: "M3",
-        title: "Mechanics 3",
-        tone: "ember",
-        summary: "Elastic strings, circular motion, and further dynamics.",
-        topics: [
-          { title: "Elastic strings and springs", points: ["Hooke's law", "Energy"] },
-          { title: "Motion in a circle", points: ["Horizontal", "Vertical circles"] },
-          { title: "Further dynamics", points: ["Variable acceleration"] },
-        ],
-      }),
-    ],
+    status: "ready",
+    papers: [ialP1, ialP2, ialP3, ialP4, ialFp1, ialFp2, ialFp3, ialS1, ialS2, ialS3, ialM1, ialM2, ialM3],
   },
 ];
 
