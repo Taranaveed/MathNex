@@ -13,6 +13,8 @@ const s1 = require("./9709-s1");
 const s2 = require("./9709-s2");
 const igcseCore = require("./0580-core");
 const igcseExtended = require("./0580-extended");
+const addMathPart1 = require("./0606-part1");
+const addMathPart2 = require("./0606-part2");
 const addmaths = require("../addmaths");
 
 const addMathTopics = addmaths.map((chapter, index) => ({
@@ -63,32 +65,10 @@ const packs = [
     level: "IGCSE",
     code: "0606",
     title: "Additional Mathematics",
-    blurb: "Paper 1 and Paper 2 topic notes following the Additional Mathematics syllabus.",
+    blurb: "Full teacher-style notes for all 14 syllabus topics, covering Paper 1 (non-calculator) and Paper 2 (calculator).",
     hrefPapers: "/caie/igcse/0606",
-    status: "draft",
-    papers: [
-      makePaper({
-        slug: "paper-1",
-        number: "01",
-        code: "P1",
-        title: "Paper 1",
-        tone: "moss",
-        summary: "Functions through calculus — the first half of Additional Mathematics.",
-        topics: addMathTopics.slice(0, 7),
-      }),
-      makePaper({
-        slug: "paper-2",
-        number: "02",
-        code: "P2",
-        title: "Paper 2",
-        tone: "ember",
-        summary: "Trigonometry, counting, vectors, matrices, and calculus applications.",
-        topics: addMathTopics.slice(7).map((topic, index) => ({
-          ...topic,
-          code: `2.${index + 1}`,
-        })),
-      }),
-    ],
+    status: "ready",
+    papers: [addMathPart1, addMathPart2],
   },
   {
     slug: "4037",
