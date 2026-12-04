@@ -11,6 +11,8 @@ const p3 = require("./9709-p3");
 const mechanics = require("./9709-m");
 const s1 = require("./9709-s1");
 const s2 = require("./9709-s2");
+const igcseCore = require("./0580-core");
+const igcseExtended = require("./0580-extended");
 const addmaths = require("../addmaths");
 
 const addMathTopics = addmaths.map((chapter, index) => ({
@@ -50,72 +52,10 @@ const packs = [
     level: "IGCSE",
     code: "0580",
     title: "Mathematics",
-    blurb: "Core and Extended papers with topic notes matched to the 0580 syllabus.",
+    blurb: "Full teacher-style notes for Core (Papers 1 and 3) and Extended (Papers 2 and 4), organised by the nine syllabus topics.",
     hrefPapers: "/caie/igcse/0580",
-    status: "draft",
-    papers: [
-      makePaper({
-        slug: "paper-1-core",
-        number: "01",
-        code: "P1",
-        title: "Paper 1 (Core)",
-        tone: "moss",
-        summary: "Short answers covering number, algebra, shape, and data for Core.",
-        topics: [
-          { title: "Number", points: ["Fractions and decimals", "Percentages", "Ratio"] },
-          { title: "Algebra basics", points: ["Simplifying", "Solving linear equations"] },
-          { title: "Graphs", points: ["Straight-line graphs", "Reading scales"] },
-          { title: "Geometry", points: ["Angles", "Area and perimeter"] },
-          { title: "Mensuration", points: ["Volume", "Surface area"] },
-          { title: "Statistics and probability", points: ["Averages", "Simple probability"] },
-        ],
-      }),
-      makePaper({
-        slug: "paper-2-extended",
-        number: "02",
-        code: "P2",
-        title: "Paper 2 (Extended)",
-        tone: "ember",
-        summary: "Short answers for Extended number, algebra, geometry, and statistics.",
-        topics: [
-          { title: "Number and set notation", points: ["Standard form", "Bounds", "Sets"] },
-          { title: "Algebra", points: ["Factorising", "Quadratic equations", "Inequalities"] },
-          { title: "Functions and sequences", points: ["Function notation", "Sequences"] },
-          { title: "Coordinate geometry", points: ["Gradient", "Length", "Midpoint"] },
-          { title: "Trigonometry", points: ["Sine and cosine rules", "Bearings"] },
-          { title: "Vectors and transformations", points: ["Column vectors", "Transformations"] },
-        ],
-      }),
-      makePaper({
-        slug: "paper-3-core",
-        number: "03",
-        code: "P3",
-        title: "Paper 3 (Core)",
-        tone: "gold",
-        summary: "Structured questions for Core candidates.",
-        topics: [
-          { title: "Structured number problems", points: ["Multi-step arithmetic", "Money and measures"] },
-          { title: "Structured algebra", points: ["Forming equations", "Formulae"] },
-          { title: "Shape and space", points: ["Pythagoras", "Similarity"] },
-          { title: "Data handling", points: ["Charts", "Cumulative frequency basics"] },
-        ],
-      }),
-      makePaper({
-        slug: "paper-4-extended",
-        number: "04",
-        code: "P4",
-        title: "Paper 4 (Extended)",
-        tone: "ink",
-        summary: "Longer structured questions for Extended candidates.",
-        topics: [
-          { title: "Advanced algebra", points: ["Quadratic graphs", "Simultaneous equations"] },
-          { title: "Calculus introduction", points: ["Gradient of a curve", "Turning points"] },
-          { title: "Further trigonometry", points: ["3D problems", "Exact values"] },
-          { title: "Statistics in depth", points: ["Histograms", "Cumulative frequency", "Box plots"] },
-          { title: "Probability", points: ["Tree diagrams", "Combined events"] },
-        ],
-      }),
-    ],
+    status: "ready",
+    papers: [igcseCore, igcseExtended],
   },
   {
     slug: "0606",
